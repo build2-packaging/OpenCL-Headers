@@ -1,16 +1,19 @@
 : 1
 name: libopencl-headers
-version: 0.1.0-a.0.z
+version: 2026.5.29-a.0.z
+upstream-version: 2026.05.29
 type: lib,binless
 language: c
-project: build2-OpenCL-Headers
-summary: OpenCL<sup>TM</sup> API Headers
-license: other: proprietary ; Not free/open source.
+project: opencl
+summary: The C headers for the OpenCL parallel computing API
+topics: khronos, opencl, gpgpu, headers, c
+license: Apache-2.0 ; Apache License 2.0.
 description-file: README.md
 package-description-file: PACKAGE-README.md
-url: https://example.org/upstream
-email: upstream@example.org
-package-url: https://github.com/build2-packaging/build2-OpenCL-Headers
+url: https://github.com/KhronosGroup/OpenCL-Headers
+doc-url: https://registry.khronos.org/OpenCL/
+src-url: https://github.com/KhronosGroup/OpenCL-Headers
+package-url: https://github.com/build2-packaging/OpenCL-Headers
 package-email: packaging@build2.org ; Mailing list.
 depends: * build2 >= 0.18.0
 depends: * bpkg >= 0.18.0
