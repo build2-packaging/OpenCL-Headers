@@ -10,6 +10,15 @@ versions = 100 110 120 200 210 220 300 310 300-beta 310-beta
 
 cxx.poptions += "-I$src_base"
 
+# The cl_ext_intel and cl_gl_ext tests include headers that upstream marks as
+# deprecated with #pragma message, which Clang reports as a warning.
+#
+if ($c.id.type == 'clang' || $c.id == 'msvc-clang')
+{
+  c.coptions += "-Wno-#pragma-messages"
+  cxx.coptions += "-Wno-#pragma-messages"
+}
+
 for s: $name(c{test_*})
 {
   t = $regex.replace($s, '^test_(.+?)(\.h)?$', '\1')
