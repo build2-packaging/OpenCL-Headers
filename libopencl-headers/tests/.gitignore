@@ -1,6 +1,8 @@
-# Test executables.
+# Test executables and generated C++ wrappers.
 #
-driver
+headers/*-c
+headers/*-cxx
+headers/*.cpp
 
 # Testscript output directories (can be symlinks).
 #

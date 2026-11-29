@@ -1,0 +1,53 @@
+import libs = libopencl-headers%lib{opencl-headers}
+
+# Compile and run each upstream test for every OpenCL version (plus beta
+# extensions for 3.0 and later), in C and, except for test_headers, in C++,
+# matching upstream tests/CMakeLists.txt. For C++ each test source is
+# compiled through a generated one-line wrapper that includes it. Each test
+# runs through testscript, which shows its output only with --verbose 2.
+#
+versions = 100 110 120 200 210 220 300 310 300-beta 310-beta
+
+cxx.poptions += "-I$src_base"
+
+for s: $name(c{test_*})
+{
+  t = $regex.replace($s, '^test_(.+?)(\.h)?$', '\1')
+
+  for v: $versions
+  {
+    o = -DCL_TARGET_OPENCL_VERSION=$regex.replace($v, '-beta$', '')
+
+    if ($regex.match($v, '.+-beta'))
+      o += -DCL_ENABLE_BETA_EXTENSIONS
+
+    ./: exe{$t-$v-c}
+    [rule_hint=c] exe{$t-$v-c}: obje{$t-$v-c} $libs testscript
+    obje{$t-$v-c}: c{$(s).c} $libs
+    obje{$t-$v-c}: c.poptions += $o
+  }
+}
+
+for s: $name(c{test_* -test_headers})
+{
+  t = $regex.replace($s, '^test_(.+?)(\.h)?$', '\1')
+
+  cxx{$t}: c{$(s).c}
+  {{
+    diag gen ($>[0])
+    echo "#include \"$leaf($path($<[0]))\"" >$path($>[0])
+  }}
+
+  for v: $versions
+  {
+    o = -DCL_TARGET_OPENCL_VERSION=$regex.replace($v, '-beta$', '')
+
+    if ($regex.match($v, '.+-beta'))
+      o += -DCL_ENABLE_BETA_EXTENSIONS
+
+    ./: exe{$t-$v-cxx}
+    [rule_hint=cxx] exe{$t-$v-cxx}: obje{$t-$v-cxx} $libs testscript
+    obje{$t-$v-cxx}: cxx{$t} $libs
+    obje{$t-$v-cxx}: cxx.poptions += $o
+  }
+}

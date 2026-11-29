@@ -1,3 +1,0 @@
-import libs = libopencl-headers%lib{opencl-headers}
-
-exe{driver}: {h c}{**} $libs testscript{**}
