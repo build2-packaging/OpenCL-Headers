@@ -1,0 +1,9 @@
+: 1
+name: libopencl-headers
+version: 2026.5.29
+upstream-version: 2026.05.29
+type: lib,binless
+language: c
+project: opencl
+summary: The C headers for the OpenCL parallel computing API
+license: Apache-2.0; Apache License 2.0.
