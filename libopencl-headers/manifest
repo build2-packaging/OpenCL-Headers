@@ -1,6 +1,6 @@
 : 1
 name: libopencl-headers
-version: 2026.5.29-a.0.z
+version: 2026.5.29
 upstream-version: 2026.05.29
 type: lib,binless
 language: c
